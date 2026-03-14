@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THAI TEA CHEESE SIGEMBUL | Signature Elegance</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(15, 15, 15, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('bg.png'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content p {
+            letter-spacing: 5px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin: 0 0 40px 0;
+            font-weight: 700;
+        }
+
+        .btn-gold {
+            padding: 15px 40px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* --- PRODUCT SECTION --- */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            color: var(--gold);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .produk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin: 0 0 10px 0;
+        }
+
+        .price {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- CART SECTION --- */
+        #cart {
+            margin-top: 80px;
+            background: #161616;
+            padding: 40px;
+            border: 1px solid var(--gold);
+        }
+
+        .cart-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+            align-items: center;
+        }
+
+        .btn-remove {
+            background: none;
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            cursor: pointer;
+            margin-left: 15px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .btn-remove:hover {
+            background: #ff4d4d;
+            color: white;
+        }
+
+        .total-container {
+            text-align: right;
+            margin-top: 30px;
+            font-size: 1.4rem;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-checkout:disabled {
+            background: #333;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">THAI TEA CHEESE SIGEMBUL</a>
+            <div class="nav-links">
+                <a href="#">HOME</a>
+                <a href="#menu">COLLECTION</a>
+                <a href="#cart">CART</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p>PREMIUM BREWED EXPERIENCE</p>
+            <h1>Artisan Beverage</h1>
+            <a href="#menu" class="btn-gold">DISCOVER MENU</a>
+        </div>
+    </header>
+
+    <section class="section" id="menu">
+        <h2>Signature Collection</h2>
+        <div class="produk-grid">
+            
+            <div class="card">
+                <div class="img-container">
+                    <img src="ma.png" alt="Matcha">
+                </div>
+                <div class="card-info">
+                    <h3>Matcha</h3>
+                    <div class="price">Rp 15.000</div>
+                    <button class="btn-gold" style="width:100%" onclick="addToCart('Matcha', 15000)">Tambah</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="images.jpg" alt="Thai Tea">
+                </div>
+                <div class="card-info">
+                    <h3>Thai Tea</h3>
+                    <div class="price">Rp 15.000</div>
+                    <button class="btn-gold" style="width:100%" onclick="addToCart('Thai Tea', 15000)">Tambah</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="co.jpg" alt="Chocolate">
+                </div>
+                <div class="card-info">
+                    <h3>Chocolate</h3>
+                    <div class="price">Rp 15.000</div>
+                    <button class="btn-gold" style="width:100%" onclick="addToCart('Chocolate', 15000)">Tambah</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="cart">
+            <div class="cart-header">Your Selection</div>
+            <div id="cart-items">
+                <p style="color:#555">Keranjang masih kosong...</p>
+            </div>
+            <div class="total-container">
+                Total: <span id="total-price" style="color:var(--gold)">Rp 0</span>
+            </div>
+            <button id="btn-checkout" class="btn-checkout" onclick="checkout()" disabled>Order via WhatsApp</button>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 SIGEMBUL Beverage Co. All Rights Reserved.
+    </footer>
+
+    <script>
+        let cart = {};
+        let totalAmount = 0;
+
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].qty += 1;
+            } else {
+                cart[name] = { price: price, qty: 1 };
+            }
+            renderCart();
+        }
+
+        function removeFromCart(name) {
+            if (cart[name].qty > 1) {
+                cart[name].qty -= 1;
+            } else {
+                delete cart[name];
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartDiv = document.getElementById('cart-items');
+            const totalDiv = document.getElementById('total-price');
+            const checkoutBtn = document.getElementById('btn-checkout');
+            
+            cartDiv.innerHTML = '';
+            totalAmount = 0;
+            let count = 0;
+
+            for (let name in cart) {
+                let item = cart[name];
+                let subtotal = item.price * item.qty;
+                totalAmount += subtotal;
+                count += item.qty;
+
+                cartDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${name}</strong> (x${item.qty})
+                        </div>
+                        <div>
+                            Rp ${subtotal.toLocaleString('id-ID')}
+                            <button class="btn-remove" onclick="removeFromCart('${name}')">✕</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (count === 0) {
+                cartDiv.innerHTML = '<p style="color:#555">Keranjang masih kosong...</p>';
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+            }
+
+            totalDiv.innerText = `Rp ${totalAmount.toLocaleString('id-ID')}`;
+        }
+
+        function checkout() {
+            if (Object.keys(cart).length === 0) return;
+
+            let message = "Halo SIGEMBUL, saya ingin memesan:%0A%0A";
+            for (let name in cart) {
+                message += `* ${name} (x${cart[name].qty}) - Rp ${(cart[name].price * cart[name].qty).toLocaleString('id-ID')}%0A`;
+            }
+            message += `%0A*Total Akhir: Rp ${totalAmount.toLocaleString('id-ID')}*%0A%0AMohon segera diproses ya, terima kasih!`;
+            
+            const waNumber = "6282180322133"; 
+            window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html> 
